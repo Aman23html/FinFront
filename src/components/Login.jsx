@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { loginStyles } from "../assets/dummyStyles";
+import { loginStyles, navbarStyles } from "../assets/dummyStyles";
 import { User, Lock, Eye, EyeOff, Mail } from "lucide-react";
+import img1 from '../assets/logo.png';
 import axios from "axios";
 import { API_URL as BACKEND_URL } from "../config/api";
 
@@ -99,12 +100,18 @@ const Login = ({ onLogin, API_URL = BACKEND_URL }) => {
     <div className={loginStyles.pageContainer}>
       <div className={loginStyles.cardContainer}>
         <div className={loginStyles.header}>
-          <div className={loginStyles.avatar}>
-            <User className="w-10 h-10 text-white" />
+          <div className="flex justify-center">
+            <div className="h-20 w-60">
+              <img
+                src={img1}
+                alt="logo"
+                className="h-full w-full object-contain"
+              />
+            </div>
           </div>
           <h1 className={loginStyles.headerTitle}>Welcome Back</h1>
           <p className={loginStyles.headerSubtitle}>
-            Sign in to your ExpenseTracker account
+            Sign in to your Finora account
           </p>
         </div>
 

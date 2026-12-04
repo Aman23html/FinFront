@@ -50,8 +50,6 @@ const Navbar = ({user : propUser, onLogout }) => {
 
                 </div>
 
-                <span className={navbarStyles.logoText}>Expanse <span className='text-emerald-700'>Tracker</span> </span>
-
             </div>
 
             {/* user present */}
