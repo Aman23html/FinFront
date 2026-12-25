@@ -61,6 +61,9 @@ const Layout = ({ onLogout, user }) => {
         axios.get(`${API_BASE}/expense/get`, { headers }),
       ]);
 
+//       const income = await axios.get("/income/get");
+// const expense = await axios.get("/expense/get");
+
       const incomes = safeArrayFromResponse(incomeRes).map((i) => ({
         ...i,
         type: "income",

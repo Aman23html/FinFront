@@ -86,7 +86,7 @@ const ExpensePage = () => {
     type: "expense",
     category: "Food",
   });
-  const [ setOverview] = useState({
+  const [, setOverview] = useState({
     totalExpense: 0,
     averageExpense: 0,
     numberOfTransactions: 0,
@@ -96,7 +96,8 @@ const ExpensePage = () => {
 
   // Auth headers helper
   const getAuthHeaders = useCallback(() => {
-    const token = localStorage.getItem("token");
+    const token =
+      localStorage.getItem("token") || sessionStorage.getItem("token");
     return token ? { Authorization: `Bearer ${token}` } : {};
   }, []);
 
@@ -124,12 +125,6 @@ const ExpensePage = () => {
   useEffect(() => {
     fetchOverview(timeFrame);
   }, [fetchOverview, timeFrame]);
-
-  // Re-fetch overview when timeframe changes
-  useEffect(() => {
-    if (filter === "month" && !timeFrame) setTimeFrame("monthly");
-    fetchOverview(timeFrame);
-  }, [timeFrame, selectedMonth, filter, setTimeFrame, fetchOverview]);
 
   // Time frame range and chart points
   const timeFrameRange = useMemo(
